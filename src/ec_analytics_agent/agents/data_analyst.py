@@ -37,7 +37,7 @@ data_toolset = DataAgentToolset(
 )
 
 data_analyst_agent = LlmAgent(
-    model=Gemini(model="gemini-3.8-flash", retry_options=RETRY_OPTIONS),
+    model=Gemini(model="gemini-3.5-flash", retry_options=RETRY_OPTIONS),
     name="data_analyst",
     description=DATA_ANALYST_DESCRIPTION,
     instruction=DATA_ANALYST_SYSTEM_PROMPT.format(DATA_AGENT_TABLE=DATA_AGENT_TABLE),

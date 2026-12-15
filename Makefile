@@ -8,7 +8,7 @@ PYTHON ?= $(UV) run python
 export ADK_SUPPRESS_EXPERIMENTAL_FEATURE_WARNINGS := 1
 export PYTHONWARNINGS := ignore::UserWarning:google.adk.dependencies.vertexai
 
-# gemini-3.8-flash は us-central1 に無く、eval の judge (gemini-2.5-*) は us に無い。両方が動くのは global だけ。
+# 使用モデルはリージョン限定のものがあるため、全モデルが揃う global に固定する。
 # ADK はシェルの env を .env より優先するため、.env ではなくここで上書きする
 export GOOGLE_CLOUD_LOCATION := global
 

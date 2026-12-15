@@ -7,8 +7,8 @@ Google ADK + Gemini によるマルチエージェント構成で、Conversation
 
 ### 技術スタック
 
-- **Google ADK** 2.7.1 — マルチエージェント構成、Skill、Plugin、Guard
-- **Gemini** — `gemini-3.8-flash` (Root / DataAnalyst、`global` リージョン)
+- **Google ADK** 2.16.1 — マルチエージェント構成、Skill、Plugin、Guard
+- **Gemini** — `gemini-3.5-flash` (Root / DataAnalyst、`global` リージョン)
 - **Conversational Analytics Data Agent** — 自然言語からの BigQuery 問い合わせ
 - **BigQuery** — 分析対象データと行動ログの格納先
 - **Model Armor** — 入出力の安全性検査 (インジェクション / RAI / 悪意ある URI / PII)
@@ -27,11 +27,11 @@ App (name="ec_analytics_agent")
 │  └─ BigQueryAgentAnalyticsPlugin      env で有効化。行動ログを BigQuery に記録
 └─ root_agent
    └─ ec_analytics_root                 オーケストレーター、データアクセスはしない
-      ├─ model: gemini-3.8-flash
+      ├─ model: gemini-3.5-flash
       ├─ planner: thinking_level=LOW
       └─ sub_agents
          └─ data_analyst                ユーザー応答の主担当
-            ├─ model: gemini-3.8-flash
+            ├─ model: gemini-3.5-flash
             ├─ planner: thinking_level=MEDIUM
             ├─ tools: DataAgentToolset, SkillToolset
             └─ before_tool_callback: [block_destructive_sql_intent, restrict_data_agent]
@@ -89,7 +89,7 @@ make eval EVAL_STORAGE_URI=gs://<bucket>  # ローカルに加えて GCS の eva
 
 ## セットアップ
 
-Python 3.12 / uv 管理、venv = `.venv`。ADK は `google-adk[bigquery-analytics]==2.7.1` にピン留め。
+Python 3.12 / uv 管理、venv = `.venv`。ADK は `google-adk[bigquery-analytics,eval]==2.16.1` にピン留め。
 
 ### 1. GCP プロジェクトと API
 

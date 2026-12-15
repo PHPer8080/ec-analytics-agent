@@ -14,12 +14,12 @@ from .plugins import build_bigquery_analytics_plugin, build_model_armor_plugin, 
 from .prompts import ROOT_DESCRIPTION, ROOT_SYSTEM_PROMPT
 
 root_agent = LlmAgent(
-    model=Gemini(model="gemini-3.8-flash", retry_options=RETRY_OPTIONS),
+    model=Gemini(model="gemini-3.5-flash", retry_options=RETRY_OPTIONS),
     name="ec_analytics_root",
     description=ROOT_DESCRIPTION,
     instruction=ROOT_SYSTEM_PROMPT.format(DATA_AGENT_SUMMARY=DATA_AGENT_SUMMARY),
     sub_agents=[data_analyst_agent],
-    # handoff の判定だけなので思考量を絞る (Gemini 3 系は既定で思考が有効)
+    # handoff の判定だけなので思考量を絞る
     planner=BuiltInPlanner(thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)),
     generate_content_config=types.GenerateContentConfig(safety_settings=SAFETY_SETTINGS),
 )
@@ -33,6 +33,6 @@ app = App(
     plugins=[plugin for plugin in plugins if plugin is not None],
     # 適用時は ADK が system_instruction を None にし評価が組み立てられないため、
     # make eval では ADK_DISABLE_CONTEXT_CACHE で無効化する。
-    # min_tokens は gemini-3.8-flash の明示キャッシュの下限。下回ると作成が 400 になる
+    # min_tokens は明示キャッシュの下限以上にする。下回ると作成が 400 になる
     context_cache_config=None if os.environ.get("ADK_DISABLE_CONTEXT_CACHE") else ContextCacheConfig(min_tokens=4096),
 )

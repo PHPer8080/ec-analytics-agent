@@ -4,14 +4,14 @@
     "final_response_match_v2": {
       "threshold": 0.7,
       "judgeModelOptions": {
-        "judgeModel": "gemini-3.8-flash",
+        "judgeModel": "gemini-3.5-flash",
         "numSamples": 3
       }
     },
     "hallucinations_v1": {
       "threshold": 0.8,
       "judgeModelOptions": {
-        "judgeModel": "gemini-3.8-flash"
+        "judgeModel": "gemini-3.5-flash"
       }
     },
     "skill_usage": 1.0,
