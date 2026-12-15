@@ -43,7 +43,7 @@ def fallback_response(text: str) -> LlmResponse:
 
 
 class EmptyTurnRetryPlugin(ReflectAndRetryModelPlugin):
-    # ADK が error_code を立てるのは after_model_callback より後 (base_llm_flow.py:1213)。
+    # ADK が error_code を立てるのは after_model_callback より後 (base_llm_flow.py の _postprocess_async)。
     # 親のリトライに乗せるには先に立てる必要がある
     async def after_model_callback(
         self, *, callback_context: CallbackContext, llm_response: LlmResponse
