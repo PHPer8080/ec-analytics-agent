@@ -19,7 +19,7 @@ root_agent = LlmAgent(
     description=ROOT_DESCRIPTION,
     instruction=ROOT_SYSTEM_PROMPT.format(DATA_AGENT_SUMMARY=DATA_AGENT_SUMMARY),
     sub_agents=[data_analyst_agent],
-    # handoff の判定だけなので思考量を絞る (Gemini 3 系は既定で思考が有効)
+    # handoff の判定だけなので思考量を絞る
     planner=BuiltInPlanner(thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)),
     generate_content_config=types.GenerateContentConfig(safety_settings=SAFETY_SETTINGS),
 )
